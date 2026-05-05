@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Currículo — Matheus Miguel Samp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1c2e;
+    --navy-mid: #1e3a5f;
+    --accent: #1a6b8a;
+    --accent-light: #e8f4f8;
+    --text: #1a1a2e;
+    --muted: #64748b;
+    --border: #d4dce6;
+    --bg: #ffffff;
+    --sidebar-bg: #f7f9fb;
+  }
+
+  html, body {
+    background: #e0e5eb;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--bg);
+    margin: 2rem auto;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.15);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sidebar-logo {
+    width: 52px;
+    height: 52px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-section-title {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .contact-list li {
+    font-size: 11.5px;
+    color: var(--muted);
+    word-break: break-word;
+    line-height: 1.4;
+  }
+  .contact-list li strong {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    text-transform: uppercase;
+    margin-bottom: 1px;
+  }
+  .contact-list a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .lang-item {
+    margin-bottom: 0.65rem;
+  }
+  .lang-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .lang-level {
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+  }
+  .lang-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    max-width: 80px;
+  }
+  .lang-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .stack-group {
+    margin-bottom: 0.9rem;
+  }
+  .stack-group-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .tag.ai {
+    background: var(--accent-light);
+    border-color: #b3d9e8;
+    color: var(--accent);
+  }
+
+  /* MAIN */
+  .main {
+    padding: 2.5rem 2.25rem 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .main-header {
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 1.1rem;
+  }
+
+  .main-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+
+  .main-header .title-sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.9rem;
+  }
+
+  .objetivo-text {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  /* Formação */
+  .edu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .edu-item:last-child { margin-bottom: 0; }
+  .edu-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .edu-inst {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .edu-period {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .edu-badge {
+    display: inline-block;
+    font-size: 9.5px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid #b3d9e8;
+    margin-top: 3px;
+  }
+
+  /* Projetos */
+  .project-item {
+    margin-bottom: 1.1rem;
+    padding-left: 10px;
+    border-left: 2px solid var(--border);
+  }
+  .project-item:last-child { margin-bottom: 0; }
+  .project-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .project-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .project-period {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .project-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.6;
+  }
+  .project-link {
+    font-size: 10.5px;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 2px;
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 5px;
+  }
+
+  /* Conquistas */
+  .achievement {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .achievement-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fef9ee;
+    border: 1px solid #f0d070;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .achievement-icon svg {
+    width: 11px;
+    height: 11px;
+  }
+  .achievement-text strong {
+    font-size: 12.5px;
+    font-weight: 500;
+    display: block;
+    color: var(--text);
+  }
+  .achievement-text p {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+
+  .footer-note {
+    font-size: 10px;
+    color: var(--border);
+    text-align: right;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 100%;
+      min-height: 100vh;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-logo">MS</div>
+
+    <!-- Contato -->
+    <div>
+      <div class="sidebar-section-title">Contato</div>
+      <ul class="contact-list">
+        <li>
+          <strong>Localização</strong>
+          Indaial, Santa Catarina
+        </li>
+        <li>
+          <strong>Telefone</strong>
+          (47) 98465-6291
+        </li>
+        <li>
+          <strong>E-mail</strong>
+          <a href="mailto:matheus.m.samp@outlook.com">matheus.m.samp@outlook.com</a>
+        </li>
+        <li>
+          <strong>LinkedIn</strong>
+          <a href="https://linkedin.com/in/matheus-miguel-samp-4a2b32251">linkedin.com/in/matheus-miguel-samp</a>
+        </li>
+        <li>
+          <strong>GitHub</strong>
+          <a href="https://github.com/MatheusMiguelSamp">github.com/MatheusMiguelSamp</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Idiomas -->
+    <div>
+      <div class="sidebar-section-title">Idiomas</div>
+
+      <div class="lang-item">
+        <div class="lang-name">Português</div>
+        <div class="lang-level">
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+          Nativo
+        </div>
+      </div>
+
+      <div class="lang-item">
+        <div class="lang-name">Inglês</div>
+        <div class="lang-level">
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:90%"></div></div>
+          Fluente
+        </div>
+      </div>
+
+      <div class="lang-item">
+        <div class="lang-name">Alemão</div>
+        <div class="lang-level">
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:55%"></div></div>
+          Conversacional
+        </div>
+      </div>
+
+      <div class="lang-item">
+        <div class="lang-name">Espanhol</div>
+        <div class="lang-level">
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:30%"></div></div>
+          Básico
+        </div>
+      </div>
+    </div>
+
+    <!-- Stacks -->
+    <div>
+      <div class="sidebar-section-title">Competências</div>
+
+      <div class="stack-group">
+        <div class="stack-group-label">IA &amp; LLMs</div>
+        <div class="tags">
+          <span class="tag ai">Google AI Studio</span>
+          <span class="tag ai">Claude API</span>
+          <span class="tag ai">OpenAI API</span>
+          <span class="tag ai">Gemini</span>
+          <span class="tag ai">Copilot</span>
+          <span class="tag ai">Prompt Eng.</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <div class="stack-group-label">Linguagens</div>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Java</span>
+          <span class="tag">C#</span>
+          <span class="tag">Python*</span>
+          <span class="tag">Lua</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <div class="stack-group-label">Frontend</div>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">Tailwind</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <div class="stack-group-label">Backend &amp; APIs</div>
+        <div class="tags">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Postman</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <div class="stack-group-label">Dados &amp; Infra</div>
+        <div class="tags">
+          <span class="tag">MySQL</span>
+          <span class="tag">Git</span>
+          <span class="tag">VSCode</span>
+          <span class="tag">WebStorm</span>
+        </div>
+      </div>
+
+      <p style="font-size:9.5px; color: var(--muted); margin-top: 4px;">* Python em estudo ativo</p>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- Header -->
+    <div class="main-header">
+      <h1>Matheus Miguel Samp</h1>
+      <div class="title-sub">Engenheiro de IA em Formação &nbsp;·&nbsp; Desenvolvedor Fullstack</div>
+    </div>
+
+    <!-- Objetivo -->
+    <section>
+      <div class="section-title">Objetivo</div>
+      <p class="objetivo-text">
+        Atuar como engenheiro de IA com foco em construção de pipelines, desenvolvimento de agentes e integração de LLMs em produtos reais. Trago como diferencial um aprendizado autodidata comprovado — domínio de inglês fluente e alemão conversacional sem instrução formal —, visão de produto e capacidade de adaptação rápida a novos ecossistemas tecnológicos. Busco um ambiente onde possa crescer tecnicamente enquanto contribuo com soluções que geram impacto concreto.
+      </p>
+    </section>
+
+    <!-- Formação -->
+    <section>
+      <div class="section-title">Formação</div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-title">Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)</div>
+          <div class="edu-inst">Senac Blumenau</div>
+          <span class="edu-badge">Em andamento</span>
+        </div>
+        <div class="edu-period">Jan 2026 – atual</div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-title">Programa Entra21 — Desenvolvimento Java</div>
+          <div class="edu-inst">Senac Blumenau</div>
+        </div>
+        <div class="edu-period">Jan 2025 – Set 2025</div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-title">Ensino Médio</div>
+          <div class="edu-inst">E.B. Raulino Horn</div>
+        </div>
+        <div class="edu-period">2020 – 2023</div>
+      </div>
+
+    </section>
+
+    <!-- Projetos -->
+    <section>
+      <div class="section-title">Projetos</div>
+
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">DeepBlue — Plataforma de Turismo Subaquático</span>
+          <span class="project-period">Jan – Set 2025</span>
+        </div>
+        <p class="project-desc">Website interativo com mapas geoespaciais via Leaflet. Responsável pelo modelamento do banco de dados, implementação de layers e camadas de dados de coordenadas, integração frontend e bateria de testes.</p>
+        <div class="project-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Leaflet.js</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Frontend</span>
+          <span class="tag">Testes</span>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">Dicionário CSS</span>
+          <span class="project-period">Set 2025 – atual</span>
+        </div>
+        <p class="project-desc">Repositório público de referência progressiva de CSS — metodologia inspirada no W3Schools, com foco em clareza didática e cobertura detalhada. Projeto aberto para a comunidade.</p>
+        <a href="https://github.com/MatheusMiguelSamp/Dicionario-CSS" class="project-link">github.com/MatheusMiguelSamp/Dicionario-CSS</a>
+        <div class="project-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">Open Source</span>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">WhatsApp Widget</span>
+          <span class="project-period">Jul 2025</span>
+        </div>
+        <p class="project-desc">Componente frontend configurável: ícone flutuante com balões de conversa animados e disparo de mensagem direta via deep link para WhatsApp. Publicado como módulo open source reutilizável.</p>
+        <a href="https://github.com/MatheusMiguelSamp/Whatsapp_Widget" class="project-link">github.com/MatheusMiguelSamp/Whatsapp_Widget</a>
+        <div class="project-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">Widget</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Conquistas -->
+    <section>
+      <div class="section-title">Conquistas</div>
+      <div class="achievement">
+        <div class="achievement-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+        </div>
+        <div class="achievement-text">
+          <strong>Medalhista — Feira de Ciências Regional 2022 (Indaial/SC)</strong>
+          <p>Desenvolvimento do jogo educativo <em>Ciclo da Água</em> na plataforma Roblox, utilizando Lua. Projeto reconhecido entre os melhores de tecnologia educativa da região, concluído entre agosto e novembro de 2022.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">Indaial, Santa Catarina — Maio de 2026</div>
+
+  </main>
+</div>
+</body>
+</html>
