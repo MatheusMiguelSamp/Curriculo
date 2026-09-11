@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Resume — Matheus Miguel Samp</title>
+<title>Currículo — Matheus Miguel Samp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -361,10 +361,6 @@
     margin-top: 2px;
   }
 
-  @media print {
-    .cert-grid { grid-template-columns: 1fr 1fr; }
-  }
-
   /* Language Switch */
   .lang-switch {
     position: fixed;
@@ -398,17 +394,30 @@
   }
 
   @media print {
-    .lang-switch { display: none; }
-  }
-
-  @media print {
     html, body { background: #fff; }
+    .lang-switch { display: none; }
     .page {
       margin: 0;
       box-shadow: none;
       width: 100%;
       min-height: 100vh;
     }
+    .cert-grid { grid-template-columns: 1fr 1fr; }
+    .project-item, .edu-item, .cert-card, .achievement {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .section-title {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    body { font-size: 12px; }
+    .main { padding: 1.5rem 1.85rem 1.5rem 1.6rem; gap: 1.1rem; }
+    .sidebar { padding: 1.5rem 1.1rem; gap: 1.3rem; }
+    .project-item { margin-bottom: 0.6rem; }
+    .edu-item { margin-bottom: 0.4rem; }
+    .footer-note { margin-top: 0.3rem; break-before: avoid; page-break-before: avoid; }
+    .cert-card img { max-height: 140px; object-fit: cover; }
   }
 </style>
 </head>
@@ -704,9 +713,36 @@
         </div>
       </div>
 
-    </section>
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">md//split</span>
+          <span class="project-period">2026</span>
+        </div>
+        <p class="project-desc" data-en="Zero-dependency, single-file Markdown editor with a live split-pane preview — raw text on one side, rendered Markdown on the other. Custom vanilla JavaScript parser supporting frontmatter, tables, code blocks, and inline formatting, plus a draggable divider and keyboard shortcuts." data-pt="Editor de Markdown de arquivo único e zero dependências, com pré-visualização em tempo real em painel dividido — texto puro de um lado, Markdown renderizado do outro. Parser próprio em JavaScript puro com suporte a frontmatter, tabelas, blocos de código e formatação inline, além de divisor arrastável e atalhos de teclado.">Zero-dependency, single-file Markdown editor with a live split-pane preview — raw text on one side, rendered Markdown on the other. Custom vanilla JavaScript parser supporting frontmatter, tables, code blocks, and inline formatting, plus a draggable divider and keyboard shortcuts.</p>
+        <a href="https://matheusmiguelsamp.github.io/Markdown-Editor-Split/" class="project-link">matheusmiguelsamp.github.io/Markdown-Editor-Split</a>
+        <div class="project-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag" data-en="Zero-dependency" data-pt="Zero dependências">Zero-dependency</span>
+        </div>
+      </div>
 
-    <!-- Conquistas -->
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">Image to Base64 Converter</span>
+          <span class="project-period">2026</span>
+        </div>
+        <p class="project-desc" data-en="Browser-based tool that converts images to Base64 with no server round-trip — built to solve a real workflow need: embedding images directly into single-page HTML sites, such as this résumé's certificate section. Supports format conversion, resizing, and quality control." data-pt="Ferramenta em navegador que converte imagens para Base64 sem passar por servidor — criada para resolver uma necessidade real de fluxo de trabalho: embutir imagens diretamente em sites HTML de página única, como a seção de certificados deste currículo. Suporta conversão de formato, redimensionamento e controle de qualidade.">Browser-based tool that converts images to Base64 with no server round-trip — built to solve a real workflow need: embedding images directly into single-page HTML sites, such as this résumé's certificate section. Supports format conversion, resizing, and quality control.</p>
+        <a href="https://matheusmiguelsamp.github.io/Image-to-Base64-Converter/" class="project-link">matheusmiguelsamp.github.io/Image-to-Base64-Converter</a>
+        <div class="project-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML5</span>
+          <span class="tag" data-en="Browser API" data-pt="Browser API">Browser API</span>
+        </div>
+      </div>
+
+    </section>
     <section>
       <div class="section-title" data-en="Achievements" data-pt="Conquistas">Achievements</div>
       <div class="achievement">
